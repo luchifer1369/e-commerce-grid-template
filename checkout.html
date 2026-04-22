@@ -1,37 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <link rel="stylesheet" href="style.css">
-    <title>Checkout & Lokasi</title>
-</head>
-<body>
-    <nav>
-        <a href="home.html">Kembali Belanja</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Checkout & Metode Pengambilan - WarungDekat</title>
+    <style>
+      /* Penyesuaian Layout agar Responsif */
+      .layout-split {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+      }
+
+      .box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+      }
+
+      .option-group {
+        margin: 15px 0;
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .option-group input {
+        margin-right: 10px;
+      }
+
+      #pickup-info {
+        background: #e8f5e9;
+        padding: 15px;
+        border-radius: 10px;
+        border-left: 5px solid #27ae60;
+        margin-top: 15px;
+      }
+
+      .map-placeholder {
+        background: #e0e0e0;
+        height: 300px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #666;
+        text-align: center;
+      }
+
+      @media (max-width: 850px) {
+        .layout-split {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav-pembeli">
+      <a href="home.html">← Kembali Belanja</a>
+      <span>Checkout Pesanan</span>
     </nav>
 
     <div class="container">
-        <h1>Checkout</h1>
-        <br>
-        <div class="layout-split">
-            <div class="box">
-                <h3>Pilih Lokasi Pengiriman (Geolokasi)</h3>
-                <div style="background: #e0e0e0; height: 300px; display: flex; align-items: center; justify-content: center;">
-                    [ AREA GOOGLE MAPS API ]
-                </div>
-                <p>Alamat Terdeteksi: Jl. Merdeka No. 123</p>
+      <h1>Selesaikan Pesanan</h1>
+      <br />
+
+      <div class="layout-split">
+        <div class="main-content">
+          <div class="box">
+            <h3>Metode Pengambilan</h3>
+            <div class="option-group">
+              <input
+                type="radio"
+                id="delivery"
+                name="method"
+                value="delivery"
+                checked
+                onchange="toggleMethod(true)" />
+              <label for="delivery"
+                ><strong> Antar ke Rumah</strong> (Kurir Warung)</label
+              >
+            </div>
+            <div class="option-group">
+              <input
+                type="radio"
+                id="pickup"
+                name="method"
+                value="pickup"
+                onchange="toggleMethod(false)" />
+              <label for="pickup"><strong>Ambil Sendiri</strong></label>
             </div>
 
-            <div class="box">
-                <h3>Ringkasan</h3>
-                <hr><br>
-                <p>Total Barang: 2</p>
-                <p>Ongkir: Rp 15.000</p>
-                <hr>
-                <h4>Total Bayar: Rp 115.000</h4>
-                <br>
-                <button onclick="alert('Pesanan Dibuat!')">Bayar Sekarang</button>
+            <div id="pickup-info" style="display: none">
+              <p><strong>💡 Mode Introvert Aktif:</strong></p>
+              <small
+                >Pesanan akan disiapkan dalam 15 menit. Anda bisa langsung
+                mengambil barang di meja kasir tanpa harus mengantre atau banyak
+                berinteraksi.</small
+              >
             </div>
+          </div>
+
+          <div class="box" id="location-section">
+            <h3>Konfirmasi Lokasi (Google Maps API)</h3>
+            <div class="map-placeholder">
+              <span style="font-size: 2em">📍</span>
+              <p>
+                [ AREA INTERAKTIF GOOGLE MAPS ]<br />
+                <small>Titik pengiriman otomatis terdeteksi via GPS</small>
+              </p>
+            </div>
+            <p style="margin-top: 15px">
+              <strong>Alamat Saat Ini:</strong> Jl. Merdeka No. 123 (Terdeteksi)
+            </p>
+          </div>
         </div>
+
+        <div class="side-content">
+          <div class="box">
+            <h3>Ringkasan Pembayaran</h3>
+            <hr style="margin: 15px 0" />
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+              ">
+              <span>Total Barang (2)</span>
+              <span>Rp 100.000</span>
+            </div>
+            <div
+              id="shipping-fee"
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+              ">
+              <span>Biaya Ongkir</span>
+              <span>Rp 15.000</span>
+            </div>
+            <hr style="margin: 15px 0" />
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                font-size: 1.2em;
+              ">
+              <span>Total Bayar</span>
+              <span id="total-price" style="color: #27ae60">Rp 115.000</span>
+            </div>
+            <br />
+            <button
+              class="btn btn-buy"
+              style="width: 100%; padding: 15px"
+              onclick="processOrder()">
+              KONFIRMASI PESANAN
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-</body>
+
+    <script>
+      function toggleMethod(isDelivery) {
+        const locationSection = document.getElementById("location-section");
+        const pickupInfo = document.getElementById("pickup-info");
+        const shippingFee = document.getElementById("shipping-fee");
+        const totalPrice = document.getElementById("total-price");
+
+        if (isDelivery) {
+          locationSection.style.display = "block";
+          pickupInfo.style.display = "none";
+          shippingFee.style.visibility = "visible";
+          totalPrice.innerText = "Rp 115.000";
+        } else {
+          locationSection.style.display = "none";
+          pickupInfo.style.display = "block";
+          shippingFee.style.visibility = "hidden";
+          totalPrice.innerText = "Rp 100.000";
+        }
+      }
+
+      function processOrder() {
+        alert(
+          "Pesanan berhasil dibuat!\nSilakan cek menu Pesanan Saya untuk melihat status penyiapan barang.",
+        );
+        window.location.href = "home.html";
+      }
+    </script>
+  </body>
 </html>

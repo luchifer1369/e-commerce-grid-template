@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta Warung Terdekat - WarungDekat</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #map {
+        height: 400px;
+        width: 100%;
+        border-radius: 15px;
+        margin-top: 20px;
+        background: #eee;
+      }
+      .map-container {
+        padding: 20px;
+      }
+      .info-window {
+        padding: 10px;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a href="home.html" class="back-btn">← Kembali</a>
+      <h2>Eksplorasi Warung</h2>
+    </header>
+
+    <div class="map-container">
+      <div class="location-badge">📍 Lokasi Anda: Menentukan...</div>
+      <div id="map">
+        <p style="text-align: center; padding-top: 180px">
+          Simulasi Google Maps API...
+        </p>
+      </div>
+
+      <div class="store-list-overlay">
+        <h3>Warung di Sekitar Anda</h3>
+        <div class="warung-mini-card">
+          <strong>Warung Barokah</strong>
+          <p>150m dari titik Anda</p>
+          <a href="detail.html" class="btn-small">Lihat Toko</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      alert(
+        "Fitur ini membutuhkan API Key Google Maps. Pada prototype ini, posisi warung akan disimulasikan berdasarkan koordinat statis.",
+      );
+    </script>
+  </body>
+</html>

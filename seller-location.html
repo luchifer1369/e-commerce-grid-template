@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Set Lokasi Warung - Panel Penjual</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="seller-container">
+      <h2>Konfigurasi Lokasi Warung</h2>
+      <p>
+        Tandai lokasi warung Anda di peta agar pembeli terdekat dapat menemukan
+        Anda.
+      </p>
+
+      <div
+        id="map-picker"
+        style="
+          height: 300px;
+          background: #ddd;
+          margin: 20px 0;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+        📍 Seret Pin ke Lokasi Warung
+      </div>
+
+      <div class="coords">
+        <label>Latitude:</label>
+        <input type="text" value="-6.2088" readonly />
+        <label>Longitude:</label>
+        <input type="text" value="106.8456" readonly />
+      </div>
+
+      <button class="btn" onclick="alert('Lokasi berhasil disimpan!')">
+        Simpan Lokasi Fix
+      </button>
+      <br />
+      <a href="seller.html">Kembali ke Dashboard</a>
+    </div>
+  </body>
+</html>
