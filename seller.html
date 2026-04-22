@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Seller Dashboard - E-Comers</title>
+</head>
+<body>
+    <nav>
+        <a href="home.html">← Lihat Toko (Sisi Pembeli)</a>
+        <a href="seller.html" style="text-decoration: underline;">Dashboard Penjual</a>
+    </nav>
+
+    <div class="container">
+        <h1>Dashboard Penjual</h1>
+        <p>Kelola toko dan tambahkan produk baru Anda di sini.</p>
+        <br>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Penjualan</h3>
+                <p style="font-size: 1.5em; color: green;">Rp 5.250.000</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pesanan Baru</h3>
+                <p style="font-size: 1.5em; color: red;">12</p>
+            </div>
+            <div class="stat-card">
+                <h3>Produk Aktif</h3>
+                <p style="font-size: 1.5em; color: blue;">45</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div>
+                <h3>Tambah Produk Baru</h3>
+                <br>
+                <div class="input-group">
+                    <label>Nama Produk</label>
+                    <input type="text" placeholder="Contoh: Kopi Arabica Gayo">
+                </div>
+                <div class="input-group">
+                    <label>Harga (Rp)</label>
+                    <input type="number" placeholder="15000">
+                </div>
+                <div class="input-group">
+                    <label>Stok</label>
+                    <input type="number" placeholder="10">
+                </div>
+                <div class="input-group">
+                    <label>Deskripsi</label>
+                    <textarea rows="4" placeholder="Jelaskan detail produk Anda..."></textarea>
+                </div>
+            </div>
+
+            <div>
+                <h3>Media & Lokasi</h3>
+                <br>
+                <label>Foto Produk (Maks 2MB)</label>
+                <div class="upload-area">
+                    <span style="font-size: 3em;">📷</span>
+                    <input type="file" id="foto-produk" style="margin-top: 10px;">
+                    <p style="font-size: 0.8em; color: gray; margin-top: 10px;">Klik atau seret foto ke sini</p>
+                </div>
+                <br>
+                <div class="input-group">
+                    <label>Lokasi Toko (Geolokasi Otomatis)</label>
+                    <div style="background: #eee; padding: 10px; border: 1px solid #ccc; font-size: 0.8em;">
+                        📍 Lat: -6.2088 | Lng: 106.8456 <br>
+                        (Lokasi saat ini diambil dari GPS)
+                    </div>
+                </div>
+                <br>
+                <button class="btn" style="width: 100%; background: #28a745; padding: 15px;">PUBLIKASIKAN PRODUK</button>
+            </div>
+        </div>
+
+        <br>
+        <h3>Daftar Produk Anda</h3>
+        <div class="product-grid" style="margin-top: 15px; outline: 1px solid gray;">
+            <div class="product-card">
+                <div style="background: #ddd; height: 80px;">Foto 1</div>
+                <p>Kopi Gayo</p>
+                <p><strong>Stok: 12</strong></p>
+                <a href="#">Edit</a>
+            </div>
+            </div>
+    </div>
+</body>
+</html>

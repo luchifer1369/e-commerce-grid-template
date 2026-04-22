@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title> E-Comers</title>
+    <style>
+        /* Khusus halaman login agar kontennya benar-benar di tengah */
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f4f7f6 0%, #d1d9d7 100%);
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            outline: 2px solid #3498db; /* Outline perencanaan */
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .role-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            border: 2px solid #eee;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        /* Simulasi pilihan role yang aktif */
+        .role-active {
+            border-color: #3498db;
+            background: #ebf5ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <div class="login-header">
+            <h1>Masuk</h1>
+            <p>Selamat datang di Wincent E-Comers</p>
+        </div>
+
+        <form action="#">
+            <div class="form-group">
+                <label>Email / Username</label>
+                <input type="text" placeholder="Masukkan email kamu..." required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Masukkan password..." required>
+            </div>
+
+            <p style="margin-bottom: 10px; font-size: 0.9em; font-weight: bold;">Masuk Sebagai:</p>
+            <div class="role-selection">
+                <div class="role-option role-active">🛒 Pembeli</div>
+                <div class="role-option">🏪 Penjual</div>
+            </div>
+
+            <a href="home.html" class="btn btn-buy" style="display: block; width: 100%; margin-top: 10px;">
+                LOGIN SEKARANG
+            </a>
+        </form>
+
+        <div style="margin-top: 20px; text-align: center; font-size: 0.9em;">
+            Belum punya akun? <a href="#" style="color: #3498db;">Daftar di sini</a>
+        </div>
+    </div>
+
+</body>
+</html>
